@@ -663,6 +663,14 @@ return {
           "card before scoring",
         },
       },
+      bl_tboj_ultra_greed = {
+        name = "Ultra Greed",
+        text = {
+          "-$#1# per play or discard,",
+          "then destroy a random",
+          "Joker when in debt",
+        },
+      },
     },
     Enhanced = {
       m_tboj_poop = {
