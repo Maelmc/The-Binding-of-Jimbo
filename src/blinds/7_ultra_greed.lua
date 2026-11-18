@@ -41,4 +41,5 @@ SMODS.Blind {
       end
     end
   end,
+  tboj_artist = "Maelmc"
 }
