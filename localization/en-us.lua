@@ -1525,6 +1525,15 @@ return {
           "{C:inactive}(Currently {C:chips}+#2#{C:inactive} Chips)"
         }
       },
+      j_tboj_lil_monstro = {
+        name = "Lil Monstro",
+        text = {
+          "This Joker gains {C:mult}+#1#{} Mult for",
+          "each card in {C:attention}played hand",
+          "above the {C:attention}fourth",
+          "{C:inactive}(Currently {C:mult}+#2#{C:inactive} Mult)"
+        }
+      },
       j_tboj_camo_undies = {
         name = "Camo Undies",
         text = {

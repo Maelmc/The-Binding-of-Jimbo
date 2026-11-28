@@ -114,11 +114,52 @@ SMODS.Joker {
   in_pool = function (self, args)
     return TBOJ.in_pool(self, args)
   end,
-  attributes = {"tboj_familiar", "chips", "clubs", "reset", "suit"}
+  attributes = {"tboj_familiar", "chips", "clubs", "scaling", "reset", "suit"}
 }
 
 -- Lil Monstro
+SMODS.Joker {
+  key = "lil_monstro",
+  pos = { x = 5, y = 31 },
+  config = {extra = {mult = 0, mult_mod = 1}},
+  loc_vars = function(self, info_queue, card)
+    return {vars = {card.ability.extra.mult_mod, card.ability.extra.mult}}
+  end,
+  rarity = 1,
+  cost = 5,
+  atlas = "jokers",
+  perishable_compat = false,
+  eternal_compat = true,
+  blueprint_compat = true,
+  calculate = function(self, card, context)
+    if context.before and not context.blueprint then
+      local _count = #context.full_hand - 4
+      if _count > 0 then
+        SMODS.scale_card(card, {
+          ref_value = 'mult',
+          scalar_value = 'mult_mod',
+          operation = function(ref_table, ref_value, initial, change)
+            ref_table[ref_value] = initial + _count*change
+          end,
+        })
+        return nil, true
+      end
+    end
+
+    if context.joker_main then
+      return {
+        mult = card.ability.extra.mult
+      }
+    end
+  end,
+  in_pool = function (self, args)
+    return TBOJ.in_pool(self, args)
+  end,
+  attributes = {"tboj_familiar", "scaling"}
+}
+
 -- King Baby
+-- Big Chubby
 
 -- Plan C
 -- D1

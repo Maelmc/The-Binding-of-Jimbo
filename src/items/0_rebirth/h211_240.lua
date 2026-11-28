@@ -167,6 +167,25 @@ SMODS.Joker {
           return true
         end
       }))
+
+      -- in prevision of my PR
+      --[[
+      local bp = context.blueprint_card or card
+      local diff = (G.GAME.round_resets.hands + G.GAME.hand_buffer) - 1
+      G.GAME.hand_buffer = G.GAME.hand_buffer - diff
+      G.GAME.discard_buffer = G.GAME.discard_buffer + diff * 2
+      G.E_MANAGER:add_event(Event({
+        func = function()
+          ease_hands_played(-diff)
+          ease_discard(diff*2, nil, true)
+          G.GAME.hand_buffer = 0
+          G.GAME.discard_buffer = 0
+          SMODS.calculate_effect({ message = localize { type = 'variable', key = 'tboj_discards', vars = {diff*2} } }, bp)
+          return true
+        end
+      }))
+      ]]
+
       return nil, true
     end
 
