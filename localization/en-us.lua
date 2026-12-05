@@ -331,6 +331,541 @@ return {
           }
         }
       },
+      -- start of the Delirious segment
+      active_tboj_delirious = {
+        name = "Delirious",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "Becomes a random {C:attention}Boss Blind{} or",
+            "{C:attention}Showdown Blind{} that will help you"
+          }
+        }
+      },
+      active_tboj_delirious_ox = {
+        name = "The Ox",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "Earn {C:money}$#3#{} when playing",
+            "your {C:attention}most played{} poker hand"
+          }
+        }
+      },
+      active_tboj_delirious_house = {
+        name = "The House",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "First hand is drawn",
+            "{C:attention}face down{}, {C:white,X:mult}X#3#{} Mult",
+            "on {C:attention}first hand{} of round"
+          }
+        }
+      },
+      active_tboj_delirious_club = {
+        name = "The Club",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "Played {C:clubs}Clubs{} give",
+            "{C:mult}+#3#{} Mult when scored"
+          }
+        }
+      },
+      active_tboj_delirious_fish = {
+        name = "The Fish",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "Cards drawn {C:attention}face down",
+            "after each hand played,",
+            "{C:white,X:mult}X#3#{} Mult after",
+            "{C:attention}first hand{} of round"
+          }
+        }
+      },
+      active_tboj_delirious_window = {
+        name = "The Window",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "Played {C:diamonds}Diamonds{} give",
+            "{C:mult}+#3#{} Mult when scored"
+          }
+        }
+      },
+      active_tboj_delirious_hook = {
+        name = "The Hook",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "Add {C:attention}#3#{} random held",
+            "cards to {C:attention}poker hand{}",
+            "before scoring"
+          }
+        }
+      },
+      active_tboj_delirious_manacle = {
+        name = "The Manacle",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "{C:attention}+#3#{} hand size"
+          }
+        }
+      },
+      active_tboj_delirious_wall = {
+        name = "The Wall",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "{C:white,X:mult}X#3#{} Mult"
+          }
+        }
+      },
+      active_tboj_delirious_wheel = {
+        name = "The Wheel",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "{C:green}#3# in #4#{} to add",
+            "{C:dark_edition}Foil{}, {C:dark_edition}Holographic{}, or",
+            "{C:dark_edition}Polychrome{} edition to a",
+            "random card in {C:attention}poker hand",
+          }
+        }
+      },
+      active_tboj_delirious_arm = {
+        name = "The Arm",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "{C:green}#3# in #4#{} chance to",
+            "upgrade level of",
+            "played {C:attention}poker hand{}",
+          }
+        }
+      },
+      active_tboj_delirious_psychic = {
+        name = "The Psychic",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "If played hand contains at",
+            "least {C:attention}#3#{} cards, {C:green}#4# in #5#{} chance",
+            "to create a {C:tarot}Tarot{} card"
+          }
+        }
+      },
+      active_tboj_delirious_goad = {
+        name = "The Goad",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "Played {C:spades}Spades{} give",
+            "{C:mult}+#3#{} Mult when scored"
+          }
+        }
+      },
+      active_tboj_delirious_water = {
+        name = "The Water",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "When {C:attention}Blind{} is selected,",
+            "{C:attention}double{} your {C:red}Discards"
+          }
+        }
+      },
+      active_tboj_delirious_serpent = {
+        name = "The Serpent",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "After {C:attention}Play{} or {C:attention}Discard{},",
+            "draw {C:attention}#3#{} more cards"
+          }
+        }
+      },
+      active_tboj_delirious_pillar = {
+        name = "The Pillar",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "Cards previously played this Ante",
+            "give {C:attention}double{} their total {C:chips}Chips{}"
+          }
+        }
+      },
+      active_tboj_delirious_eye = {
+        name = "The Eye",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "{C:white,X:mult}X#3#{} Mult per unique {C:attention}poker",
+            "{C:attention}hand{} played this round"
+          }
+        }
+      },
+      active_tboj_delirious_mouth = {
+        name = "The Mouth",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "{C:white,X:mult}X#3#{} Mult per times",
+            "{C:attention}poker hand{} has been",
+            "played this round"
+          }
+        }
+      },
+      active_tboj_delirious_plant = {
+        name = "The Plant",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "Played {C:attention}face cards{} give",
+            "{C:mult}+#3#{} Mult when scored"
+          }
+        }
+      },
+      active_tboj_delirious_needle = {
+        name = "The Needle",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "When {C:attention}Blind{} is selected,",
+            "{C:attention}double{} your {C:blue}Hands"
+          }
+        }
+      },
+      active_tboj_delirious_head = {
+        name = "The Head",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "Played {C:hearts}Hearts{} give",
+            "{C:mult}+#3#{} Mult when scored"
+          }
+        }
+      },
+      active_tboj_delirious_tooth = {
+        name = "The Tooth",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "Gain {C:money}$#3#{} per card played",
+          }
+        }
+      },
+      active_tboj_delirious_mark = {
+        name = "The Mark",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "Face cards are drawn {C:attention}face down",
+            "and give {C:white,X:mult}X#3#{} Mult when scored"
+          }
+        }
+      },
+      active_tboj_delirious_flint = {
+        name = "The Flint",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "{C:white,X:attention}X#3#{} Base {C:chips}Chips{} and {C:mult}Mult"
+          }
+        }
+      },
+      active_tboj_delirious_heart = {
+        name = "Crimson Heart",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "Copies the ability",
+            "of rightmost {C:attention}Joker",
+            "{element:1}"
+          }
+        }
+      },
+      active_tboj_delirious_bell = {
+        name = "Cerulean Bell",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "Forces a card to always be selected,",
+            "it gives {C:white,X:mult}X#3#{} Mult when scored"
+          }
+        }
+      },
+      active_tboj_delirious_acorn = {
+        name = "Amber Acorn",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "{C:attention}Shuffle{} played cards",
+            "before scoring, they give",
+            "{C:white,X:mult}X#3#{} Mult when scored"
+          }
+        }
+      },
+      active_tboj_delirious_leaf = {
+        name = "Verdant Leaf",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "{C:attention}+#3#{} Joker slot"
+          }
+        }
+      },
+      active_tboj_delirious_vessel = {
+        name = "Violet Vessel",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "{C:white,X:mult}X#3#{} Mult"
+          }
+        }
+      },
+      active_tboj_delirious_monstro = {
+        name = "Monstro",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "{C:attention}#3#{} random cards in deck",
+            "give {C:mult}+#4#{} Mult when scored"
+          }
+        }
+      },
+      active_tboj_delirious_siren = {
+        name = "The Siren",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "{C:attention}Familiar{} Jokers",
+            "each give {C:white,X:mult}X#3#{} Mult"
+          }
+        }
+      },
+      active_tboj_delirious_bloat = {
+        name = "The Bloat",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "When {C:attention}Blind{} is selected, gain",
+            "{C:attention}half{} your {C:blue}Hands{} and {C:red}Discards"
+          }
+        }
+      },
+      active_tboj_delirious_clog = {
+        name = "Clog",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "Played cards {C:attention}increase{} or {C:attention}decrease",
+            "their rank by {C:attention}#3#{} to get closer to",
+            "the {C:attention}leftmost{} held card"
+          }
+        }
+      },
+      active_tboj_delirious_mom = {
+        name = "Mom",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+              "On {C:attention}first hand{} of round, add a",
+              "permanent copy of {C:attention}leftmost",
+              "card in {C:attention}poker hand{} to deck",
+              "and draw it to {C:attention}hand",
+          }
+        }
+      },
+      active_tboj_delirious_ultra_greed = {
+        name = "Ultra Greed",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "Played cards give",
+            "{C:money}$#3#{} when scored"
+          }
+        }
+      },
+      -- end of the Delirious segment
       active_tboj_mom_bracelet = {
         name = "Mom's Bracelet",
         text = {
@@ -2753,6 +3288,8 @@ return {
       tboj_jackpot_ex = "Jackpot!",
       tboj_blasphemous_ex = "Blasphemous!",
       tboj_stomp_ex = "Stomp!",
+      tboj_delirious_ex = "Delirious!",
+      tboj_flushed_ex = "Flushed!",
 
       tboj_and = "and",
       tboj_credits_artist = "Artist: ",

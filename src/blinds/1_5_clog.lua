@@ -26,6 +26,8 @@ SMODS.Blind {
         end
         TBOJ.juice_flip_hand(blind, true, false)
       end
+
+      SMODS.calculate_effect({message = localize('tboj_flushed_ex')}, blind)
     end
   end,
   tboj_artist = "Maelmc"

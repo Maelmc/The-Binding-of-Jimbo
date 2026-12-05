@@ -134,6 +134,13 @@ SMODS.Atlas({
   py = 188
 })
 
+SMODS.Atlas({
+  key = "delirious",
+  path = "delirious.png",
+  px = 71,
+  py = 95
+})
+
 -- Colors
 G.C.TBOJ = {
   FAMILIAR = HEX("E70000"),
@@ -201,6 +208,11 @@ SMODS.Sound({
 SMODS.Sound({
     key = "mom_laugh",
     path = "mom_laugh.wav"
+})
+
+SMODS.Sound({
+    key = "delirium_cry",
+    path = "delirium_cry.ogg"
 })
 
 -- Music

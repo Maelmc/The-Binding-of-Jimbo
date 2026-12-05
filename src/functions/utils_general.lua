@@ -165,14 +165,15 @@ function TBOJ.table_copy(obj, seen)
 end
 
 -- Flip a table of cards
-function TBOJ.juice_flip_cards(cards, source, second)
-  if not cards[1] then
-    if Object.is(cards, Card) then
-      cards = {cards}
+function TBOJ.juice_flip_cards(_cards, source, second)
+  if not _cards[1] then
+    if Object.is(_cards, Card) then
+      _cards = {_cards}
     else
       return
     end
   end
+  local cards = SMODS.shallow_copy(_cards) -- this ensures that even if the given table is modified, the cards still flip properly
   local sound = 'card1'
   local base_percent = 1.15
   local extra = nil
@@ -645,4 +646,46 @@ function TBOJ.rarity_to_text(rarity)
   if rarity == 3 then return "Rare" end
   if rarity == 4 then return "Legendary" end
   return rarity
+end
+
+-- args.card to get the card's next rank, or args.rank to get the rank's next rank
+function TBOJ.get_next_rank(args)
+  local rank_key = args.card and args.card.base.value or args.rank
+  if not rank_key then return end
+  local rank_data = SMODS.Ranks[rank_key]
+  local behavior = rank_data.strength_effect or { fixed = 1, ignore = false, random = false }
+  if not next(rank_data.next) then
+    return rank_key
+  elseif behavior.random then
+      rank_key = pseudorandom_element(
+          rank_data.next,
+          pseudoseed('strength'),
+          { in_pool = function(key) return SMODS.add_to_pool(SMODS.Ranks[key], { suit = card.base.suit }) end }
+      )
+  else
+      local i = (behavior.fixed and rank_data.next[behavior.fixed]) and behavior.fixed or 1
+      rank_key = rank_data.next[i]
+  end
+  return rank_key
+end
+
+-- args.card to get the card's previous rank, or args.rank to get the rank's previous rank
+function TBOJ.get_previous_rank(args)
+  local rank_key = args.card and args.card.base.value or args.rank
+  if not rank_key then return end
+  local rank_data = SMODS.Ranks[rank_key]
+  local behavior = rank_data.prev_behavior or { fixed = 1, ignore = false, random = false }
+  if not next(rank_data.prev) then
+    return rank_key
+  elseif behavior.random then
+      rank_key = pseudorandom_element(
+          rank_data.prev,
+          pseudoseed('weakness'),
+          { in_pool = function(key) return SMODS.add_to_pool(SMODS.Ranks[key], { suit = card.base.suit }) end }
+      )
+  else
+      local i = (behavior.fixed and rank_data.prev[behavior.fixed]) and behavior.fixed or 1
+      rank_key = rank_data.prev[i]
+  end
+  return rank_key
 end

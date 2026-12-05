@@ -1,0 +1,20 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 0
+
+# Pillar double chips
+[[patches]]
+[patches.pattern]
+target = 'functions/common_events.lua'
+pattern = '''-- TARGET: main scoring on played cards'''
+position = "after"
+payload = '''
+for _, v in pairs(SMODS.find_card('active_tboj_delirious')) do
+  if v.ability.extra.current_form == "pillar" then
+    if ret.playing_card.chips then ret.playing_card.chips = ret.playing_card.chips * 2 end
+    break
+  end
+end
+'''
+match_indent = true
