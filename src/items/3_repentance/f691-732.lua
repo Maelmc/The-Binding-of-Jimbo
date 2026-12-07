@@ -75,9 +75,7 @@ SMODS.Joker {
             {
               n = G.UIT.R,
               config = { ref_table = card, align = "m", colour = G.C.UI.TEXT_LIGHT, padding = G.t_p or 0.025 },
-              nodes = {
-                {},
-              }
+              nodes = {}
             },
             {
               n = G.UIT.R,
