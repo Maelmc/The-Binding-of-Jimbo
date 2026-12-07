@@ -175,7 +175,6 @@ SMODS.Joker {
       return {}
     end
     ret_left = reduce_values(ret_left)
-    print(ret_left)
     return ret_left
   end,
   in_pool = function (self, args)
@@ -467,7 +466,6 @@ SMODS.Joker {
   calculate = function(self, card, context)
     if context.individual and context.cardarea == G.hand and not context.end_of_round and SMODS.has_enhancement(context.other_card, "m_tboj_poop") then
       local _rand = pseudorandom("tboj_ibs",1,7)
-      print(_rand)
       if _rand == 1 then -- Corn Poop: Pretty Fly
         local _card = SMODS.create_card {
           set = "tboj_spiderfly",
