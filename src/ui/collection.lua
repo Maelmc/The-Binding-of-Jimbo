@@ -24,7 +24,7 @@ SMODS.current_mod.custom_collection_tabs = function()
     UIBox_button {
       button = 'your_collection_tboj_Active',
       id = 'your_collection_tboj_Active',
-      label = { localize('k_tboj_Actives') },
+      label = { localize('k_tboj_actives') },
       count = {
         tally = active_tally,
         of = #G.P_CENTER_POOLS.tboj_Active
@@ -35,7 +35,7 @@ SMODS.current_mod.custom_collection_tabs = function()
     UIBox_button {
       button = 'your_collection_tboj_Trinket',
       id = 'your_collection_tboj_Trinket',
-      label = { localize('k_tboj_Trinkets') },
+      label = { localize('k_tboj_trinkets') },
       count = {
         tally = trinket_tally,
         of = #G.P_CENTER_POOLS.tboj_Trinket
@@ -46,7 +46,7 @@ SMODS.current_mod.custom_collection_tabs = function()
     UIBox_button {
       button = 'your_collection_tboj_spiderfly',
       id = 'your_collection_tboj_spiderfly',
-      label = { localize('k_tboj_spiderfly') },
+      label = { localize('k_tboj_spiderflies') },
       count = {
         tally = spiderfly_tally,
         of = #G.P_CENTER_POOLS.tboj_spiderfly
