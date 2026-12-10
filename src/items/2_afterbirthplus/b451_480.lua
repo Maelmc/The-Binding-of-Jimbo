@@ -19,51 +19,59 @@ SMODS.Joker {
   blueprint_compat = true,
   calculate = function(self, card, context)
     if context.individual and context.cardarea == G.play then
-      local triggered = nil
+      local triggered_fly = false
+      local fly_card = nil
+      local triggered_spider = false
+      local spider_card = nil
       if SMODS.pseudorandom_probability(card, "tboj_parasitoid", card.ability.extra.num, card.ability.extra.den, "tboj_parasitoid") then
-        triggered = true
-        local _card = SMODS.create_card {
+        triggered_fly = true
+        fly_card = SMODS.create_card {
           set = "tboj_spiderfly",
           key = "spiderfly_tboj_pretty_fly",
           area = G.tboj_flies
         }
-        _card.states.visible = nil
-        _card:add_to_deck()
-        G.tboj_flies:emplace(_card)
-        G.E_MANAGER:add_event(Event({
-          trigger = 'after',
-          delay = 0.1,
-          func = function()
-            _card:start_materialize()
-            return true
-          end
-        }))
-        SMODS.calculate_effect({message = localize('tboj_flies_ex'),}, context.other_card)
+        fly_card.states.visible = nil
+        fly_card:add_to_deck()
+        G.tboj_flies:emplace(fly_card)
       end
 
       if SMODS.pseudorandom_probability(card, "tboj_parasitoid", card.ability.extra.num, card.ability.extra.den, "tboj_parasitoid") then
-        triggered = true
-        local _card = SMODS.create_card {
+        triggered_spider = true
+        spider_card = SMODS.create_card {
             set = "tboj_spiderfly",
             key = "spiderfly_tboj_blue_spider",
             area = G.tboj_spiders
           }
-        _card.states.visible = nil
-        _card:add_to_deck()
-        G.tboj_spiders:emplace(_card)
-        G.E_MANAGER:add_event(Event({
-          trigger = 'after',
-          delay = 0.1,
-          func = function()
-            _card:start_materialize()
-            card:juice_up()
-            return true
-          end
-        }))
-        SMODS.calculate_effect({message = localize('tboj_spiders_ex'),}, context.other_card)
+        spider_card.states.visible = nil
+        spider_card:add_to_deck()
+        G.tboj_spiders:emplace(spider_card)
       end
 
-      return nil, triggered
+      if triggered_fly or triggered_spider then
+        return {
+          func = function()
+            if triggered_fly then
+              SMODS.calculate_effect({message = localize('tboj_flies_ex')}, context.other_card)
+              G.E_MANAGER:add_event(Event({
+                func = function()
+                  fly_card:start_materialize()
+                  return true
+                end
+              }))
+            end
+
+            if triggered_spider then
+              SMODS.calculate_effect({message = localize('tboj_spiders_ex')}, context.other_card)
+              G.E_MANAGER:add_event(Event({
+                func = function()
+                  spider_card:start_materialize()
+                  return true
+                end
+              }))
+            end
+          end
+        }
+      end
     end
   end,
   in_pool = function (self, args)

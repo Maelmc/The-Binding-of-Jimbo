@@ -2437,6 +2437,13 @@ return {
           "{C:inactive}(Currently {C:mult}+#4#{C:inactive} Mult)"
         }
       },
+      j_tboj_keeper_kin = {
+        name = "Keeper's Kin",
+        text = {
+          "Played {C:attention}Stone{} cards create",
+          "a {C:attention}Blue Spider{} when scored"
+        }
+      },
       j_tboj_ibs = {
         name = "IBS",
         text = {

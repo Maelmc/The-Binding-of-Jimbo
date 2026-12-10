@@ -261,7 +261,7 @@ SMODS.Joker {
   eternal_compat = true,
   blueprint_compat = true,
   calculate = function(self, card, context)
-    if context.individual and context.cardarea == G.hand and context.other_card.config.center == G.P_CENTERS.c_base then
+    if context.individual and not context.end_of_round and context.cardarea == G.hand and context.other_card.config.center == G.P_CENTERS.c_base then
       if SMODS.pseudorandom_probability(card, "tboj_juicy_sack", card.ability.extra.num, card.ability.extra.den, "tboj_juicy_sack") then
         local _card = SMODS.create_card {
             set = "tboj_spiderfly",
@@ -271,18 +271,17 @@ SMODS.Joker {
         _card.states.visible = nil
         _card:add_to_deck()
         G.tboj_spiders:emplace(_card)
-        G.E_MANAGER:add_event(Event({
-          trigger = 'after',
-          delay = 0.1,
-          func = function()
-            _card:start_materialize()
-            card:juice_up()
-            return true
-          end
-        }))
 
         return {
-          message = localize('tboj_spiders_ex')
+          message = localize('tboj_spiders_ex'),
+          func = function()
+            G.E_MANAGER:add_event(Event({
+              func = function()
+                _card:start_materialize()
+                return true
+              end
+            }))
+          end
         }
       end
     end

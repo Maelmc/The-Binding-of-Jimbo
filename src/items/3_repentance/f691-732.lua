@@ -411,6 +411,53 @@ SMODS.Joker {
 }
 
 -- Keeper's Kin
+SMODS.Joker {
+  key = "keeper_kin",
+  pos = { x = 11, y = 47 },
+  config = {extra = {}},
+  loc_vars = function(self, info_queue, card)
+    info_queue[#info_queue+1] = G.P_CENTERS.m_stone
+    info_queue[#info_queue + 1] = G.P_CENTERS.spiderfly_tboj_blue_spider
+  end,
+  rarity = 2,
+  cost = 6,
+  atlas = "jokers",
+  perishable_compat = true,
+  eternal_compat = true,
+  blueprint_compat = true,
+  enhancement_gate = "m_stone",
+  calculate = function(self, card, context)
+    if context.individual and context.cardarea == G.play then
+      if SMODS.has_enhancement(context.other_card, "m_stone") then
+        local _card = SMODS.create_card {
+            set = "tboj_spiderfly",
+            key = "spiderfly_tboj_blue_spider",
+            area = G.tboj_spiders
+          }
+        _card.states.visible = nil
+        _card:add_to_deck()
+        G.tboj_spiders:emplace(_card)
+
+        return {
+          message = localize('tboj_spiders_ex'),
+          func = function()
+            G.E_MANAGER:add_event(Event({
+              func = function()
+                _card:start_materialize()
+                return true
+              end
+            }))
+          end
+        }
+      end
+    end
+  end,
+  in_pool = function (self, args)
+    return TBOJ.in_pool(self, args)
+  end,
+  attributes = {"enhancements", "tboj_spider"}
+}
+
 -- Keeper's Box
 TBOJ.Active {
   key = "keeper_box",
