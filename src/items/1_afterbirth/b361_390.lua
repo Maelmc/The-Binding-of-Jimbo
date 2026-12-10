@@ -369,6 +369,8 @@ SMODS.Joker {
         end
       }))
       SMODS.calculate_context({playing_card_added = true, cards = {_card}})
+
+      return nil, true
     end
 
     if context.individual and context.other_card.seraphim_target then
