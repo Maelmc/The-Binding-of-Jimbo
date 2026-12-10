@@ -888,6 +888,7 @@ tboj_delirious_effects = {
 
 -- Delirious
 TBOJ.Active {
+  weight = 4, -- this active is very strong so it gets a 60% weight reduction just like in isaac
   key = "delirious",
   pos = {x = 0, y = 0},
   soul_pos = {x = 1, y = 0},
@@ -962,5 +963,5 @@ TBOJ.Active {
   in_pool = function(self)
     return TBOJ.in_pool(self)
   end,
-  attributes = {"tboj_angel", "tboj_devil"}
+  attributes = {"tboj_angel"}
 }
