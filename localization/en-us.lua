@@ -1799,6 +1799,13 @@ return {
           "{X:mult,C:white}X#2#{} Mult per card retriggered"
         }
       },
+      j_tboj_hive_mind = {
+        name = "Hive Mind",
+        text = {
+          "Retrigger all {C:attention}Bugs",
+          "{C:attention}#1#{} additional time",
+        }
+      },
       j_tboj_missing_no = {
         name = "Missing No.",
         text = {

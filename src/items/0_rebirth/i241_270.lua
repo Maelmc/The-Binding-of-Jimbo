@@ -72,6 +72,32 @@ SMODS.Joker {
 -- Blue Map
 -- BFFS!
 -- Hive Mind
+SMODS.Joker {
+  key = "hive_mind",
+  pos = {x = 7, y = 16},
+  config = {extra = {repetitions = 1}},
+  loc_vars = function(self, info_queue, card)
+    return {vars = {card.ability.extra.repetitions}}
+  end,
+  rarity = 2,
+  cost = 7,
+  atlas = "jokers",
+  perishable_compat = true,
+  eternal_compat = true,
+  blueprint_compat = true,
+  calculate = function(self, card, context)
+    if context.retrigger_joker_check  and context.other_card.ability.set == "tboj_spiderfly" then
+      return {
+        repetitions = card.ability.extra.repetitions
+      }
+    end
+  end,
+  in_pool = function (self, args)
+    return TBOJ.in_pool(self, args)
+  end,
+  attributes = {"retrigger", "tboj_fly"}
+}
+
 -- There's Options
 -- BOGO Bombs
 -- Starter Deck
