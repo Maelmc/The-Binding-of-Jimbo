@@ -19,7 +19,9 @@ SMODS.Joker {
   blueprint_compat = true,
   calculate = function(self, card, context)
     if context.individual and context.cardarea == G.play then
+      local triggered = nil
       if SMODS.pseudorandom_probability(card, "tboj_parasitoid", card.ability.extra.num, card.ability.extra.den, "tboj_parasitoid") then
+        triggered = true
         local _card = SMODS.create_card {
           set = "tboj_spiderfly",
           key = "spiderfly_tboj_pretty_fly",
@@ -40,6 +42,7 @@ SMODS.Joker {
       end
 
       if SMODS.pseudorandom_probability(card, "tboj_parasitoid", card.ability.extra.num, card.ability.extra.den, "tboj_parasitoid") then
+        triggered = true
         local _card = SMODS.create_card {
             set = "tboj_spiderfly",
             key = "spiderfly_tboj_blue_spider",
@@ -60,7 +63,7 @@ SMODS.Joker {
         SMODS.calculate_effect({message = localize('tboj_spiders_ex'),}, context.other_card)
       end
 
-      return nil, true
+      return nil, triggered
     end
   end,
   in_pool = function (self, args)

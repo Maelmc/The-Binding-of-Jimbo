@@ -95,7 +95,7 @@ SMODS.Joker {
   in_pool = function (self, args)
     return TBOJ.in_pool(self, args)
   end,
-  attributes = {"retrigger", "tboj_fly"}
+  attributes = {"retrigger", "tboj_fly", "tboj_spider"}
 }
 
 -- There's Options
@@ -244,7 +244,55 @@ SMODS.Joker {
 }
 
 -- Dry Baby
--- JuicySack
+-- Juicy Sack
+SMODS.Joker {
+  key = "juicy_sack",
+  pos = {x = 10, y = 17},
+  config = {extra = {num = 1, den = 2}},
+  loc_vars = function(self, info_queue, card)
+    info_queue[#info_queue + 1] = G.P_CENTERS.spiderfly_tboj_blue_spider
+    local num, den = SMODS.get_probability_vars(card, card.ability.extra.num, card.ability.extra.den, "tboj_juicy_sack")
+    return {vars = {num, den}}
+  end,
+  rarity = 2,
+  cost = 6,
+  atlas = "jokers",
+  perishable_compat = true,
+  eternal_compat = true,
+  blueprint_compat = true,
+  calculate = function(self, card, context)
+    if context.individual and context.cardarea == G.hand and context.other_card.config.center == G.P_CENTERS.c_base then
+      if SMODS.pseudorandom_probability(card, "tboj_juicy_sack", card.ability.extra.num, card.ability.extra.den, "tboj_juicy_sack") then
+        local _card = SMODS.create_card {
+            set = "tboj_spiderfly",
+            key = "spiderfly_tboj_blue_spider",
+            area = G.tboj_spiders
+          }
+        _card.states.visible = nil
+        _card:add_to_deck()
+        G.tboj_spiders:emplace(_card)
+        G.E_MANAGER:add_event(Event({
+          trigger = 'after',
+          delay = 0.1,
+          func = function()
+            _card:start_materialize()
+            card:juice_up()
+            return true
+          end
+        }))
+
+        return {
+          message = localize('tboj_spiders_ex')
+        }
+      end
+    end
+  end,
+  in_pool = function (self, args)
+    return TBOJ.in_pool(self, args)
+  end,
+  attributes = {"tboj_familiar", "chance", "tboj_spider", "generation"}
+}
+
 -- Robo-Baby 2.0
 -- Rotten Baby
 -- Headless Baby

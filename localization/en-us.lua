@@ -1845,6 +1845,14 @@ return {
           "held in hand when scored"
         }
       },
+      j_tboj_juicy_sack = {
+        name = "Juicy Sack",
+        text = {
+          "Held {C:attention}unenhanced{} cards",
+          "have a {C:green}#1# in #2#{} chance to",
+          "create a {C:attention}Blue Spider"
+        }
+      },
       j_tboj_headless_baby = {
         name = "Headless Baby",
         text = {
