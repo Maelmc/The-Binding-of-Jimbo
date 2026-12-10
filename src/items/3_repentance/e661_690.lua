@@ -69,6 +69,62 @@ SMODS.Joker {
 }
 
 -- Strawman
+SMODS.Joker {
+  key = "strawman",
+  pos = { x = 6, y = 44 },
+  config = {extra = {repetitions = 1, rounds_left = 2, cost = 3, gain = 1}},
+  loc_vars = function(self, info_queue, card)
+    return { vars = { card.ability.extra.repetitions, card.ability.extra.rounds_left, card.ability.extra.cost, card.ability.extra.gain } }
+  end,
+  rarity = 3,
+  cost = 8,
+  atlas = "jokers",
+  perishable_compat = true,
+  eternal_compat = false,
+  blueprint_compat = true,
+  calculate = function(self, card, context)
+    if context.repetition and (context.cardarea == G.play or context.cardarea == "unscored") then
+      return {
+        repetitions = card.ability.extra.repetitions
+      }
+    end
+
+    if context.end_of_round and context.game_over == false and context.main_eval and not context.blueprint then
+      if card.ability.extra.rounds_left - 1 <= 0 then
+          SMODS.destroy_cards(card, nil, nil, true)
+          return {
+            message = localize('tboj_dead_ex'),
+          }
+      else
+        card.ability.extra.rounds_left = card.ability.extra.rounds_left - 1
+        return {
+          message = card.ability.extra.rounds_left .. ''
+        }
+      end
+    end
+
+    if context.ending_shop and not context.blueprint and TBOJ.is_rightmost(card) and G.GAME.dollars + (G.GAME.dollar_buffer or 0) >= card.ability.extra.cost then
+      G.GAME.dollar_buffer = (G.GAME.dollar_buffer or 0) - 3
+      card.ability.extra.rounds_left = card.ability.extra.rounds_left + 1
+      G.E_MANAGER:add_event(Event({
+        func = function()
+          G.GAME.dollar_buffer = 0
+          return true
+        end
+      }))
+
+      return {
+        dollars = -card.ability.extra.cost,
+        message = localize("tboj_revitalized_ex")
+      }
+    end
+  end,
+  in_pool = function (self, args)
+    return TBOJ.in_pool(self, args)
+  end,
+  attributes = {"retrigger", "lose_economy"},
+}
+
 -- Dad's Note
 
 -- C Section

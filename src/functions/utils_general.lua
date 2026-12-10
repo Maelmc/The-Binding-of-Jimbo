@@ -689,3 +689,8 @@ function TBOJ.get_previous_rank(args)
   end
   return rank_key
 end
+
+function TBOJ.is_rightmost(card)
+  local area = card.area
+  return area.cards[#area.cards] == card
+end

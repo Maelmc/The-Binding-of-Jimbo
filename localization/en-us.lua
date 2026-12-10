@@ -2368,6 +2368,22 @@ return {
           "to {C:attention}reveal{} its content",
         }
       },
+      j_tboj_strawman = {
+        name = "Strawman",
+        text = {
+          {
+            "Retrigger all played cards",
+            "{C:attention}#1#{} additional time for the",
+            "next {C:attention}#2#{} rounds"
+          },
+          {
+            "Lose {C:money}$#3#{} and this",
+            "Joker gains {C:attention}+#1#{} round",
+            "at end of shop if it",
+            "is your {C:attention}rightmost{} Joker"
+          }
+        }
+      },
       j_tboj_montezuma_revenge = {
         name = "Montezuma's Revenge",
         text = {
@@ -3313,6 +3329,8 @@ return {
       tboj_stomp_ex = "Stomp!",
       tboj_delirious_ex = "Delirious!",
       tboj_flushed_ex = "Flushed!",
+      tboj_dead_ex = "Dead!",
+      tboj_revitalized_ex = "Revitalized!",
 
       tboj_and = "and",
       tboj_credits_artist = "Artist: ",

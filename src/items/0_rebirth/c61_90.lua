@@ -146,16 +146,14 @@ SMODS.Joker {
   eternal_compat = true,
   blueprint_compat = true,
   calculate = function(self, card, context)
-    if context.scoring_hand and context.joker_main then
-      if G.jokers.cards[#G.jokers.cards] == card then
-        return {
-          xmult = card.ability.extra.Xmult
-        }
-      end
+    if context.scoring_hand and context.joker_main and TBOJ.is_rightmost(card) then
+      return {
+        xmult = card.ability.extra.Xmult
+      }
     end
 
     if context.after and context.cardarea == G.jokers and not context.blueprint then
-      if G.jokers.cards[#G.jokers.cards] == card then
+      if TBOJ.is_rightmost(card) then
         card.ability.extra.Xmult = 1
         return {
           message = localize('k_reset'),
