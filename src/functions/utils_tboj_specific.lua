@@ -155,7 +155,8 @@ function TBOJ.can_charge(card)
 end
 
 -- Charge an active
-function TBOJ.charge_active(card,amount)
+function TBOJ.charge_active(card, amount)
+  local og_charge = card.ability.extra.curr_charge
   local charged = false
   for _ = 1, amount do
     if TBOJ.can_charge(card) then
@@ -165,6 +166,12 @@ function TBOJ.charge_active(card,amount)
   end
   if charged then
     SMODS.calculate_effect({message = localize('tboj_charged_ex')}, card)
+  end
+  if (not card.ability.extra.no_juice) and og_charge < card.ability.extra.max_charge and card.ability.extra.curr_charge >= card.ability.extra.max_charge then
+    local eval = function(card)
+      return card.ability.extra.curr_charge >= card.ability.extra.max_charge
+    end
+    juice_card_until(card, eval, true)
   end
 end
 

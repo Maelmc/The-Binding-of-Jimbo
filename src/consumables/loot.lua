@@ -97,7 +97,7 @@ SMODS.Consumable {
   end,
   use = function(self, card, area, copier)
     card.ability.extra.fused = true
-    local eval = function(card) return card.ability.extra.fused and not G.RESET_JIGGLES end
+    local eval = function(card) return card.ability.extra.fused end
     juice_card_until(card, eval, true)
   end,
   calculate = function (self, card, context)
@@ -114,6 +114,9 @@ SMODS.Consumable {
         }
       end
     end
+  end,
+  remove_from_deck = function(self, card, from_debuff)
+    card.ability.extra.active = nil
   end,
   keep_on_use = function (self, card)
     return true

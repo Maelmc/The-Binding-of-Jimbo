@@ -86,7 +86,7 @@ TBOJ.Active {
   key = "jar_of_flies",
   pos = { x = 13, y = 28 },
   cost = 4,
-  config = {extra = {max_charge = 20, curr_charge = 0}},
+  config = {extra = {max_charge = 20, curr_charge = 0, no_juice = true}},
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_CENTERS.spiderfly_tboj_pretty_fly
     return {vars = {card.ability.extra.curr_charge, card.ability.extra.max_charge}}

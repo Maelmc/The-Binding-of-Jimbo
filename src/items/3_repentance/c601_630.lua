@@ -49,7 +49,7 @@ TBOJ.Active {
   key = "larynx",
   pos = { x = 10, y = 40 },
   cost = 6,
-  config = {extra = {max_charge = 12, curr_charge = 1, Xmult_mod = 1, active = false}},
+  config = {extra = {max_charge = 12, curr_charge = 1, Xmult_mod = 1, active = false, no_juice = true}},
   loc_vars = function(self, info_queue, card)
     return {vars = {
       card.ability.extra.curr_charge, card.ability.extra.max_charge,
@@ -77,6 +77,9 @@ TBOJ.Active {
     card.ability.extra.active = true
     local eval = function(card) return card.ability.extra.active end
     juice_card_until(card, eval, true)
+  end,
+  remove_from_deck = function(self, card, from_debuff)
+    card.ability.extra.active = false
   end,
   manual_deplete_charges = true,
   keep_on_use = function(self, card)

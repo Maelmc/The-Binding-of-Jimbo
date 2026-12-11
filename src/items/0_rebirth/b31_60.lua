@@ -111,7 +111,7 @@ TBOJ.Active {
   key = "mr_boom",
   pos = { x = 6, y = 2 },
   cost = 6,
-  config = {extra = {max_charge = 1, curr_charge = 1, Xmult = 2, active = false}},
+  config = {extra = {max_charge = 1, curr_charge = 1, Xmult = 2, active = false, no_juice = true}},
   loc_vars = function(self, info_queue, card)
     return {vars = {
       card.ability.extra.curr_charge, card.ability.extra.max_charge, card.ability.extra.Xmult, card.ability.extra.active and localize("tboj_Active") or localize("tboj_inactive")
@@ -136,6 +136,9 @@ TBOJ.Active {
     card.ability.extra.active = true
     local eval = function(card) return card.ability.extra.active end
     juice_card_until(card, eval, true)
+  end,
+  remove_from_deck = function(self, card, from_debuff)
+    card.ability.extra.active = false
   end,
   manual_deplete_charges = true,
   keep_on_use = function(self, card)
