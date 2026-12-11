@@ -174,8 +174,8 @@ TBOJ.Active {
           return true
       end
     }))
-    local _rand = pseudorandom("tboj_portable_slot",1,200)
-    if _rand > 180 and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then -- 10% planet
+    local _rand = pseudorandom("tboj_portable_slot",1,1000)
+    if _rand <= 70 and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then -- 7% planet
       G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
       G.E_MANAGER:add_event(Event({
         func = (function()
@@ -194,7 +194,7 @@ TBOJ.Active {
         end)
       }))
 
-    elseif _rand > 160 and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then -- 10% tarot
+    elseif _rand <= 140 and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then -- 7% tarot
       G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
       G.E_MANAGER:add_event(Event({
         func = (function()
@@ -213,7 +213,7 @@ TBOJ.Active {
         end)
       }))
 
-    elseif _rand > 140 and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then -- 10% loot
+    elseif _rand <= 200 and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then -- 6% loot
       G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
       G.E_MANAGER:add_event(Event({
         func = (function()
@@ -232,7 +232,7 @@ TBOJ.Active {
         end)
       }))
 
-    elseif _rand > 101 then -- 19.5% 1-3 Pretty Flies
+    elseif _rand <= 299 then -- 9.9% 1-3 Pretty Flies
       for _ = 1, pseudorandom("tboj_portable_slot",1,3) do
         local _card = SMODS.create_card {
           set = "tboj_spiderfly",
@@ -244,11 +244,11 @@ TBOJ.Active {
       end
       SMODS.calculate_effect({message = localize('tboj_flies_ex'),}, card)
 
-    elseif _rand == 100 then -- 0.5% A Dollar
+    elseif _rand == 300 then -- 0.1% A Dollar
       SMODS.add_card{ area = G.jokers, set = "Joker", key = "j_tboj_a_dollar", edition = "e_negative" }
       SMODS.calculate_effect({ message = localize('tboj_jackpot_ex'), colour = G.C.FILTER }, card)
 
-    else -- 50% Nothing
+    else -- 70% Nothing
       G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.4,
         func = function()
           attention_text({

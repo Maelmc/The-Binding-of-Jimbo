@@ -162,12 +162,12 @@ return {
         text = {
           "Spend {C:money}$#1#{} to try",
           "to win a {C:attention}prize{}!",
-          "{C:inactive,s:0.8}50% - Nothing",
-          "{C:inactive,s:0.8}19.5% - 1-3 {C:attention,s:0.8}Pretty Flies",
-          "{C:inactive,s:0.8}10% - Random {C:planet,s:0.8}Planet",
-          "{C:inactive,s:0.8}10% - Random {C:tarot,s:0.8}Tarot",
-          "{C:inactive,s:0.8}10% - Random {C:tboj_loot,s:0.8}Loot",
-          "{C:inactive,s:0.8}0.5% - {C:dark_edition,s:0.8}Negative{C:attention,s:0.8} A Dollar",
+          "{C:inactive,s:0.8}70% - Nothing",
+          "{C:inactive,s:0.8}9.9% - 1-3 {C:attention,s:0.8}Pretty Flies",
+          "{C:inactive,s:0.8}7% - Random {C:planet,s:0.8}Planet",
+          "{C:inactive,s:0.8}7% - Random {C:tarot,s:0.8}Tarot",
+          "{C:inactive,s:0.8}6% - Random {C:tboj_loot,s:0.8}Loot",
+          "{C:inactive,s:0.8}0.1% - {C:dark_edition,s:0.8}Negative{C:attention,s:0.8} A Dollar",
         }
       },
       active_tboj_d10 = {
