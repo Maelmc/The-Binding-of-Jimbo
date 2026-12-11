@@ -244,7 +244,7 @@ SMODS.Joker {
   end,
   add_to_deck = function (self, card, from_debuff)
     if G.GAME.modifiers.tboj_cycling then
-      G.GAME.modifiers.tboj_cycling.amount = (G.GAME.modifiers.tboj_cycling.amount or 0) + card.ability.extra.between - 1
+      G.GAME.modifiers.tboj_cycling.amount = (G.GAME.modifiers.tboj_cycling.amount or 0) + card.ability.extra.between
       card.ability.extra.prev_every = G.GAME.modifiers.tboj_cycling.seconds
       G.GAME.modifiers.tboj_cycling.seconds = card.ability.extra.every
       G.GAME.modifiers.tboj_cycling.sets["Joker"] = (G.GAME.modifiers.tboj_cycling.sets["Joker"] or 0) + 1
@@ -252,7 +252,7 @@ SMODS.Joker {
 
     else
       G.GAME.modifiers.tboj_cycling = {
-        amount = card.ability.extra.between - 1,
+        amount = card.ability.extra.between,
         seconds = card.ability.extra.every,
         sets = {
           Joker = 1,

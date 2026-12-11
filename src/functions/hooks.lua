@@ -160,12 +160,13 @@ function Card:update(dt, real_dt)
       self.ability.tboj_cycle = nil
     elseif G.GAME.modifiers.tboj_cycling and (not self.ability.tboj_cycling) and G.GAME.modifiers.tboj_cycling.sets[self.config.center.set] then
       self.ability.tboj_cycling = {}
-      for _ = 1, G.GAME.modifiers.tboj_cycling.amount do
-        local key = SMODS.poll_object({type = self.config.center.set, seed = "tboj_cycling"..G.GAME.round_resets.ante}) --TBOJ.get_random_key({set = self.config.center.set, seed = "tboj_cycling"})
+      for _ = 1, G.GAME.modifiers.tboj_cycling.amount - 1 do
+        local key = SMODS.poll_object({type = self.config.center.set, seed = "tboj_cycling"..G.GAME.round_resets.ante})
         self.ability.tboj_cycling[#self.ability.tboj_cycling+1] = key
         self.ability.tboj_cycle = 0
         G.GAME.used_jokers[key] = true
       end
+      self.ability.tboj_cycling[#self.ability.tboj_cycling+1] = self.config.center.key
     end
   end
 
@@ -174,8 +175,8 @@ function Card:update(dt, real_dt)
     if self.ability.tboj_cycle >= G.GAME.modifiers.tboj_cycling.seconds then
       local cycling = self.ability.tboj_cycling
       local _first = cycling[1]
-      table.remove(cycling,1)
-      cycling[#cycling+1] = self.config.center.key
+      table.remove(cycling, 1)
+      cycling[#cycling+1] = _first
       TBOJ.reroll(self, _first, true, true)
       self.ability.tboj_cycling = cycling
       self.ability.tboj_cycle = 0

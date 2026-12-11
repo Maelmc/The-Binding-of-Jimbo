@@ -138,7 +138,7 @@ SMODS.Joker {
       }
     end
 
-    if context.tboj_reroll and not context.blueprint and not context.from_cycling then
+    if context.tboj_reroll and not context.blueprint then
       SMODS.scale_card(card, {
         ref_value = 'mult',
         scalar_value = 'mult_mod',

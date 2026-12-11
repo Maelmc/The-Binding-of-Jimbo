@@ -39,8 +39,17 @@ function TBOJ.reroll(card, to_key, silent, from_cycling)
   if not new_card then return end
   if card.config.center == new_card then return end
 
+  if not from_cycling and card.ability.tboj_cycling then
+    for i, v in ipairs(card.ability.tboj_cycling) do
+      if v == old_key then
+        card.ability.tboj_cycling[i] = to_key
+        print(old_key.." to "..to_key)
+        break
+      end
+    end
+  end
+
   G.E_MANAGER:add_event(Event({
-    trigger = 'immediate',
     func = function()
       card.children.center = SMODS.create_sprite(card.T.x, card.T.y, card.T.w, card.T.h, new_card.atlas or "Joker", new_card.pos)
       card.children.center:set_role({major = card, role_type = 'Glued', draw_major = card})
@@ -118,13 +127,14 @@ function TBOJ.reroll(card, to_key, silent, from_cycling)
     SMODS.calculate_effect({message = localize('tboj_reroll_ex')}, card)
   end
 
-  SMODS.calculate_context({
-    tboj_reroll = true,
-    other_card = card,
-    from = old_key,
-    to = to_key,
-    from_cycling = from_cycling
-  })
+  if not from_cycling then
+    SMODS.calculate_context({
+      tboj_reroll = true,
+      other_card = card,
+      from = old_key,
+      to = to_key
+    })
+  end
 
   --[[if then
     card.area:remove_from_highlighted(card)
