@@ -2556,7 +2556,7 @@ return {
         name = "Ultra Pestilence",
         text = {
           "Downgrade all hands by",
-          "{C:attention}#1#{} levels when",
+          "{C:red}#1#{} levels when",
           "hand is played",
           '{C:inactive,s:0.7}"I\'m sending four of my most destructive judgments - military invasion,',
           '{C:inactive,s:0.7}famine, wild animals, and pestilence - into Jerusalem',
