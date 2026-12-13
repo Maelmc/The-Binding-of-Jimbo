@@ -66,6 +66,7 @@ SMODS.current_mod.calculate = function(self, context)
   end
 
   -- Change Fruity Plum's suit each hand
+  -- Save last hand for Dead Eye
   if context.after then
     reset_fruity_plum_suit()
     TBOJ.save_last_hand(context)
@@ -108,9 +109,17 @@ SMODS.current_mod.calculate = function(self, context)
     end
   end
 
-  -- Add defeated boss to defeated boss list
+  -- Add defeated boss to defeated boss list for Delirium
   if context.end_of_round and context.beat_boss then
     G.GAME.tboj_bosses_defeated[G.GAME.blind.config.blind.key] = true
+  end
+
+  -- Clear some card specific flags at end of round (better to do here than on the card that set the flag in case it cannot for some reason)
+  if context.end_of_round and context.game_over == false and context.main_eval then
+    for _, v in pairs(G.playing_cards) do
+      v.tboj_monstro_lung_target = nil
+      v.tboj_seraphim_target = nil
+    end
   end
 end
 

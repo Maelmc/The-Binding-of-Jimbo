@@ -113,11 +113,9 @@ SMODS.Joker {
           edition = SMODS.poll_edition { key = "tboj_montro_lung", mod = 2, no_negative = true },
           area = G.play
         }
-        _card.monstro_target = true
+        _card.tboj_monstro_lung_target = true --cleared at end of round in mod calculate
         _card.states.visible = false
-        _card:add_to_deck()
-        G.deck.config.card_limit = G.deck.config.card_limit + 1
-        G.play:emplace(_card)
+        SMODS.add_to_deck(_card, {area = G.play})
         local bp = context.blueprint_card or card
         G.E_MANAGER:add_event(Event({
           func = function()
@@ -126,13 +124,13 @@ SMODS.Joker {
             return true
           end
         }))
-        table.insert(cards_added,_card)
+        table.insert(cards_added, _card)
       end
       SMODS.calculate_context({playing_card_added = true, cards = cards_added})
     end
 
     if context.destroy_card and not context.blueprint then
-      if context.destroy_card.monstro_target then return {remove = true} end
+      if context.destroy_card.tboj_monstro_lung_target then return {remove = true} end
     end
   end,
   in_pool = function (self, args)

@@ -358,7 +358,7 @@ SMODS.Joker {
   calculate = function(self, card, context)
     if context.tboj_pre_splash then
       local _card = SMODS.copy_card(G.play.cards[1], {area = G.play})
-      _card.seraphim_target = true
+      _card.tboj_seraphim_target = true --cleared at end of round in mod calculate
       _card.states.visible = false
       local bp = context.blueprint_card or card
       G.E_MANAGER:add_event(Event({
@@ -373,7 +373,7 @@ SMODS.Joker {
       return nil, true
     end
 
-    if context.individual and context.other_card.seraphim_target then
+    if context.individual and context.other_card.tboj_seraphim_target then
       return {
         colour = G.C.MULT,
         Xmult = card.ability.extra.Xmult_multi
@@ -381,7 +381,7 @@ SMODS.Joker {
     end
 
     if context.destroy_card and not context.blueprint then
-      if context.destroy_card.seraphim_target then return {remove = true} end
+      if context.destroy_card.tboj_seraphim_target then return {remove = true} end
     end
   end,
   in_pool = function (self, args)
