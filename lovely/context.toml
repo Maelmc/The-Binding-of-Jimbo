@@ -3,7 +3,7 @@ version = "1.0.0"
 dump_lua = true
 priority = 0
 
-# tboj_pre_splash context
+# tboj_pre_splash context for Seraphim
 [[patches]]
 [patches.pattern]
 target = 'functions/state_events.lua'
@@ -11,10 +11,11 @@ pattern = "G.GAME.hands[text].visible = true"
 position = 'after'
 match_indent = true
 payload = '''
-SMODS.calculate_context({tboj_pre_splash = true, full_hand = G.play.cards, scoring_hand = scoring_hand, in_scoring = true, ignore_other_debuff = true}, effects)
+-- ADDED BY TBOJ
+SMODS.calculate_context({tboj_pre_splash = true, full_hand = G.play.cards, scoring_hand = scoring_hand, in_scoring = true, ignore_other_debuff = true})
 '''
 
-# tboj_determine_hand context
+# tboj_determine_hand context for Monstro's Lung
 [[patches]]
 [patches.pattern]
 target = 'functions/state_events.lua'
@@ -22,10 +23,11 @@ pattern = "local text,disp_text,poker_hands,scoring_hand,non_loc_disp_text = G.F
 position = 'before'
 match_indent = true
 payload = '''
-SMODS.calculate_context({tboj_determine_hand = true, full_hand = G.play.cards, scoring_hand = scoring_hand, in_scoring = true, ignore_other_debuff = true}, effects)
+-- ADDED BY TBOJ
+SMODS.calculate_context({tboj_determine_hand = true, full_hand = G.play.cards, in_scoring = true, ignore_other_debuff = true})
 '''
 
-# tboj_post_play context
+# tboj_post_play context for Rubber Cement
 [[patches]]
 [patches.pattern]
 target = 'functions/state_events.lua'
@@ -33,5 +35,30 @@ pattern = "SMODS.calculate_main_scoring({cardarea = v, full_hand = G.play.cards,
 position = 'after'
 match_indent = true
 payload = '''
-if v == G.play then SMODS.calculate_context({tboj_post_play = true}, effects) end
+-- ADDED BY TBOJ
+if v == G.play then SMODS.calculate_context({tboj_post_play = true}) end
+'''
+
+# tboj_post_after context for Rubber Cement
+[[patches]]
+[patches.pattern]
+target = 'functions/state_events.lua'
+pattern = "SMODS.calculate_context({full_hand = G.play.cards, scoring_hand = scoring_hand, scoring_name = text, poker_hands = poker_hands, after = true})"
+position = 'after'
+match_indent = true
+payload = '''
+-- ADDED BY TBOJ
+SMODS.calculate_context({tboj_post_after = true})
+'''
+
+# tboj_post_splash context for Rubber Cement
+[[patches]]
+[patches.pattern]
+target = 'functions/state_events.lua'
+pattern = "-- TARGET: adding to hand effects"
+position = 'after'
+match_indent = true
+payload = '''
+-- ADDED BY TBOJ
+SMODS.calculate_context({tboj_post_splash = true})
 '''

@@ -119,6 +119,7 @@ SMODS.current_mod.calculate = function(self, context)
     for _, v in pairs(G.playing_cards) do
       v.tboj_monstro_lung_target = nil
       v.tboj_seraphim_target = nil
+      v.tboj_rubber_cement = nil
     end
   end
 end

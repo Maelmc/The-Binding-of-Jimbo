@@ -14,26 +14,43 @@ SMODS.Joker {
   eternal_compat = true,
   blueprint_compat = false,
   calculate = function(self, card, context)
-    if context.tboj_pre_splash then
-      for i, v in ipairs(context.full_hand) do
-        -- this is for the visual
-        draw_card(G.hand, G.play, i * 100 / #context.full_hand, "up", nil, v)
+    if context.tboj_post_splash then -- first step: flag the cards
+      for _, v in ipairs(context.full_hand) do
+        v.tboj_rubber_cement = true
+        G.E_MANAGER:add_event(Event({
+          func = function()
+            v.tboj_rubber_cement = nil
+            return true
+          end
+        }))
       end
     end
 
-    if context.tboj_post_play then
+    if context.tboj_post_play then -- after the Play area finished scoring, this calculates and moves cards to hand
       local to_draw = {}
       for _, v in ipairs(G.play.cards) do
         to_draw[#to_draw+1] = v
       end
       for i, v in ipairs(to_draw) do
-        -- this is for calc
+        -- this is for calc, so cards are calculated in play and then in hand
         G.play:remove_card(v)
         G.hand:emplace(v)
-        -- this is for the visual
+        -- this is for the visual, the event that visually moves the card from play to hand
         draw_card(G.play, G.hand, i * 100 / #to_draw, "up", nil, v)
       end
     end
+
+    if context.tboj_post_after then -- after the very final scoring step, we move the cards back from hand to play so that visually they didnt move before anything scored
+      local handcards = SMODS.shallow_copy(G.hand.cards)
+      for _, v in pairs(handcards) do
+        if v.tboj_rubber_cement then
+          G.hand:remove_card(v)
+          G.play:emplace(v)
+        end
+      end
+    end
+
+    -- final step is the lovely patch to G.FUNCS.draw_from_play_to_discard to ignore cards with the rubber cement flag, so they don't get flipped and impossible to select
   end,
   in_pool = function (self, args)
     return TBOJ.in_pool(self, args)

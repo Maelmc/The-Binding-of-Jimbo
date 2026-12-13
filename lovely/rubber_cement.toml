@@ -1,0 +1,20 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 0
+
+# Cards affected by rubber cement don't flip and become unselectable after end of scoring
+[[patches]]
+[patches.pattern]
+target = "functions/state_events.lua"
+pattern = '''if (not v.shattered) and (not v.destroyed) then 
+    draw_card(G.play,G.discard, it*100/play_count,'down', false, v)
+    it = it + 1
+end'''
+position = "at"
+payload = '''if (not v.shattered) and (not v.destroyed) and (not v.tboj_rubber_cement) then
+    draw_card(G.play,G.discard, it*100/play_count,'down', false, v)
+    it = it + 1
+end
+'''
+match_indent = true
