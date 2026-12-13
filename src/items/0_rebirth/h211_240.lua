@@ -15,7 +15,7 @@ SMODS.Joker {
   blueprint_compat = false,
   calculate = function(self, card, context)
     if context.tboj_post_splash then -- first step: flag the cards
-      for _, v in ipairs(context.full_hand) do
+      for _, v in ipairs(G.play.cards) do
         v.tboj_rubber_cement = true
         G.E_MANAGER:add_event(Event({
           func = function()
