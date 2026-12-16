@@ -1507,6 +1507,13 @@ return {
           "then {C:red}self-destructs"
         }
       },
+      j_tboj_lord_of_the_pit = {
+        name = "Lord of the Pit",
+        text = {
+          "Earn {C:money}$#1#{} every",
+          "{C:attention}#2#{C:inactive} [#3#]{} cards drawn"
+        }
+      },
       j_tboj_the_small_rock = {
         name = "The Small Rock",
         text = {

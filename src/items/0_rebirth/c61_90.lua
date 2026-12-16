@@ -479,6 +479,51 @@ SMODS.Joker {
 }
 
 -- Lord of the Pit
+SMODS.Joker {
+  key = "lord_of_the_pit",
+  pos = {x = 6, y = 5},
+  config = {extra = {money = 3, curr_draw = 0, to_draw = 12}},
+  loc_vars = function(self, info_queue, card)
+    return {vars = {card.ability.extra.money, card.ability.extra.to_draw, card.ability.extra.curr_draw}}
+  end,
+  rarity = 1,
+  cost = 5,
+  atlas = "jokers",
+  perishable_compat = true,
+  eternal_compat = true,
+  blueprint_compat = true,
+  calculate = function(self, card, context)
+    if context.hand_drawn or context.other_drawn then
+      if not card.ability.extra.processing then
+        card.ability.extra.processing = true
+        card.ability.extra.curr_draw = card.ability.extra.curr_draw + (context.hand_drawn and #context.hand_drawn or #context.other_drawn)
+      end
+      local real_curr = card.ability.extra.curr_draw
+
+      if not context.blueprint then -- only change the counter after all blueprints proc
+        G.E_MANAGER:add_event(Event({
+          func = function()
+            card.ability.extra.curr_draw = real_curr
+            card.ability.extra.processing = nil
+            return true
+          end
+        }))
+      end
+
+      if real_curr >= card.ability.extra.to_draw then
+				local earned = card.ability.extra.money * (math.floor(real_curr/card.ability.extra.to_draw))
+        real_curr = card.ability.extra.curr_draw % card.ability.extra.to_draw
+        return {
+          dollars = earned
+        }
+      end
+    end
+  end,
+  in_pool = function (self, args)
+    return TBOJ.in_pool(self, args)
+  end,
+  attributes = {"tboj_devil", "economy"}
+}
 -- The Nail
 -- We Need To Go Deeper!
 -- Deck of Cards
