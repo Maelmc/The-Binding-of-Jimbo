@@ -1912,6 +1912,17 @@ return {
           "a probability succeeds"
         }
       },
+      j_tboj_the_wiz = {
+        name = "The Wiz",
+        text = {
+          "If played hand is",
+          "a {C:attention}Two Pair{} of {C:attention}#1#{}",
+          "and {C:attention}#2#{}, create a",
+          "random {C:spectral}Spectral{} card",
+          "{C:inactive}(Must have room)",
+          "{s:0.8}Ranks change every round"
+        }
+      },
       j_tboj_friend_zone = {
         name = "Friend Zone",
         text = {
@@ -2767,6 +2778,7 @@ return {
           "{C:attention}Reroll{} leftmost or selected",
           "{C:attention}Joker{} to the previous one",
           "in {C:attention}collection{} order",
+          "{C:inactive}({C:attention}#1#{C:inactive}#2#{C:attention}#3#{C:inactive})",
           "{C:inactive,s:0.8}Destroys {C:attention,s:0.8}Joker {C:inactive,s:0.8}and {C:attention,s:0.8}The Sad Onion",
           "{C:inactive,s:0.8}Cannot roll into a {C:attention,s:0.8}Transformation"
         }
@@ -3331,6 +3343,10 @@ return {
       tboj_flushed_ex = "Flushed!",
       tboj_dead_ex = "Dead!",
       tboj_revitalized_ex = "Revitalized!",
+      tboj_cannot_reroll = " cannot be rerolled",
+      tboj_will_be_destroyed = " will be destroyed",
+      tboj_will_reroll_into = " will reroll into ",
+      tboj_no_target = "No target",
 
       tboj_and = "and",
       tboj_credits_artist = "Artist: ",
@@ -3363,7 +3379,7 @@ return {
       tboj_pack = "+#1# Booster Pack#2#",
       tboj_last_played_hand_singular = "Play a common rank with: #1#",
       tboj_last_played_hand_var = "Play #1# common rank#2# with: #3#",
-      tboj_element_prevents_hand = "#1# prevents the hand from scoring"
+      tboj_element_prevents_hand = "#1# prevents the hand from scoring",
     },
     v_text = {
         ch_c_tboj_daily_run = {"Play a random seed every day"},

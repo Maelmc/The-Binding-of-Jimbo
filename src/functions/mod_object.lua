@@ -136,6 +136,7 @@ function SMODS.current_mod.reset_game_globals(run_start)
   reset_tboj_card("tboj_marked_card", 3, true)
   reset_tboj_card("tboj_eye_of_the_occult_card")
   pick_delirium_bosses()
+  reset_tboj_card("tboj_the_wiz_card", 2, true)
 end
 
 function SMODS.current_mod.set_debuff(card)

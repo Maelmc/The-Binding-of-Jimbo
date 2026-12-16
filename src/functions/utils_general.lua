@@ -18,6 +18,7 @@ end
 
 -- Get the selected joker, or leftmost if none are selected
 function TBOJ.leftmost_or_selected_joker()
+  if not G.jokers then return end
   return G.jokers.highlighted[1] or G.jokers.cards[1]
 end
 

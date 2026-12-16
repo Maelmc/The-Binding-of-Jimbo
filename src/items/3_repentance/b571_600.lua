@@ -418,7 +418,7 @@ SMODS.Joker {
       end
     end
   end,
-  attributes = {"tboj_planetarium", "space", "hand_type", "hands", "xmult", "passive"}
+  attributes = {"tboj_planetarium", "space", "hand_type", "xmult"}
 }
 
 -- Voodoo Head
