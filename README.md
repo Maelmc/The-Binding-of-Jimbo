@@ -1,4 +1,5 @@
-<img width="1277" height="721" alt="image" src="https://github.com/user-attachments/assets/1a4a0311-b99b-4025-adc7-06ebeca04721" />
+<img width="1440" height="816" alt="Banner" src="https://github.com/user-attachments/assets/98051905-2fb5-4afd-aed0-a56e11ee7eec" />
+
 
 # The Binding of Jimbo
 The Binding of Jimbo is a full content mod for Balatro, adding content based on The Binding of Isaac: Rebirth and its DLCs. On top of adding new things to already existing categories (Jokers, consumables, blinds, packs...), it adds the new Active and Trinket cards, which respectively act similar to reusable consumables and Jokers while having their own area! You can find the mod's wiki [here](https://balatromods.miraheze.org/wiki/The_Binding_of_Jimbo)
