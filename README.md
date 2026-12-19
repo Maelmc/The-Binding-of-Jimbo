@@ -14,9 +14,14 @@ The Binding of Jimbo is a full content mod for Balatro, adding content based on 
 - Big and Boss blinds based on mini-bosses and bosses
 - And more!
 
+<img width="548" height="414" alt="image" src="https://github.com/user-attachments/assets/b1a7af9e-35e7-4a01-ab5d-c737d6118d63" />
+<br/>
+<img width="333" height="269" alt="image" src="https://github.com/user-attachments/assets/b118794f-0467-404c-b6df-b263d05485d6" />
+
+
 ### New progression
 Stake stickers are tracked on both Actives and Trinkets for players who like to track their progress and 100% the game.
-<img width="459" height="472" alt="image" src="https://github.com/user-attachments/assets/db5d7794-5517-4d46-a479-934c612044de" />
+<img width="229" height="236" alt="image" src="https://github.com/user-attachments/assets/db5d7794-5517-4d46-a479-934c612044de" />
 
 ## Community
 
