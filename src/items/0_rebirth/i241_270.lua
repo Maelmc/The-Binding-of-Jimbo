@@ -86,7 +86,7 @@ SMODS.Joker {
   eternal_compat = true,
   blueprint_compat = true,
   calculate = function(self, card, context)
-    if context.retrigger_joker_check  and context.other_card.ability.set == "tboj_spiderfly" then
+    if context.retrigger_joker_check and context.other_card.ability and context.other_card.ability.set == "tboj_spiderfly" then
       return {
         repetitions = card.ability.extra.repetitions
       }
