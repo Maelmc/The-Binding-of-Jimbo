@@ -1211,11 +1211,10 @@ return {
       m_tboj_poop = {
         name = "Poop Card",
         text={
-          "{C:green}#1# in #2#{} chance",
-          "to win {C:money}$#3#",
-          "{C:green}#4# in #5#{} chance",
-          "to gain {C:blue}+#6#{} hand",
-          "this round"
+          "{C:green}#1# in #2#{} chance to win {C:money}$#3#",
+          "{C:green}#4# in #5#{} chance to gain",
+          "{C:blue}+#6#{} hand this round",
+          "{C:inactive}(Only once per round)"
         },
       },
       m_tboj_laser = {

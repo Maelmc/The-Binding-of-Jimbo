@@ -120,6 +120,7 @@ SMODS.current_mod.calculate = function(self, context)
       v.tboj_monstro_lung_target = nil
       v.tboj_seraphim_target = nil
       v.tboj_rubber_cement = nil
+      v.tboj_poop_hand = nil
     end
   end
 end

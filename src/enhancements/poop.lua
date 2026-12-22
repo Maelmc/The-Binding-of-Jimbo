@@ -14,7 +14,8 @@ SMODS.Enhancement {
       if SMODS.pseudorandom_probability(card, "tboj_poop_money", card.ability.extra.num1, card.ability.extra.den1, "tboj_poop_money") then
         ret.dollars = card.ability.extra.money
       end
-      if SMODS.pseudorandom_probability(card, "tboj_poop_hand", card.ability.extra.num2, card.ability.extra.den2, "tboj_poop_hand") then
+      if (not card.tboj_poop_hand) and SMODS.pseudorandom_probability(card, "tboj_poop_hand", card.ability.extra.num2, card.ability.extra.den2, "tboj_poop_hand") then
+        card.tboj_poop_hand = true -- reset in mod calculate at end of round
         ease_hands_played(card.ability.extra.hand)
         SMODS.calculate_effect({ message = localize { type = 'variable', key = 'a_hands', vars = { card.ability.extra.hand } }, colour = G.C.BLUE }, card)
       end
