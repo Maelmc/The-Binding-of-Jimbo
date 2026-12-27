@@ -149,7 +149,8 @@ SMODS.Joker {
   in_pool = function (self, args)
     return TBOJ.in_pool(self, args)
   end,
-  attributes = {"position"}
+  attributes = {"position"},
+  tboj_artist = "Maelmc"
 }
 
 -- Mr. Dolly
