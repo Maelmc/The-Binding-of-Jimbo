@@ -85,7 +85,7 @@ TBOJ.Spiderfly {
 
 -- Locust of War
 TBOJ.Spiderfly {
-  key = "locust_of_war",
+  key = "red_locust",
   pos = { x = 1, y = 0 },
   cost = 2,
   config = {extra = {Xmult = 1.2}},
@@ -119,7 +119,7 @@ TBOJ.Spiderfly {
 
 -- Locust of Pestilence
 TBOJ.Spiderfly {
-  key = "locust_of_pestilence",
+  key = "green_locust",
   pos = { x = 1, y = 1 },
   cost = 2,
   config = {extra = {}},
@@ -151,7 +151,7 @@ TBOJ.Spiderfly {
 
 -- Locust of Famine
 TBOJ.Spiderfly {
-  key = "locust_of_famine",
+  key = "yellow_locust",
   pos = { x = 2, y = 0 },
   cost = 2,
   config = {extra = {money = 3}},
@@ -185,7 +185,7 @@ TBOJ.Spiderfly {
 
 -- Locust of Death
 TBOJ.Spiderfly {
-  key = "locust_of_death",
+  key = "black_locust",
   pos = { x = 2, y = 1 },
   cost = 2,
   config = {extra = {}},

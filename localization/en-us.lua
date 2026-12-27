@@ -3090,29 +3090,29 @@ return {
           "{C:red}self-destructs",
         }
       },
-      spiderfly_tboj_locust_of_war = {
-        name = "Locust of War",
+      spiderfly_tboj_red_locust = {
+        name = "Red Locust",
         text = {
           "{C:white,X:red}X#1#{} Mult, {C:red}self-destructs{}",
           "at end of round"
         }
       },
-      spiderfly_tboj_locust_of_pestilence = {
-        name = "Locust of Pestilence",
+      spiderfly_tboj_green_locust = {
+        name = "Green Locust",
         text = {
           "Upgrades level of next played",
           "{C:attention}poker hand{} then {C:red}self-destructs{}",
         }
       },
-      spiderfly_tboj_locust_of_famine = {
-        name = "Locust of Famine",
+      spiderfly_tboj_yellow_locust = {
+        name = "Yellow Locust",
         text = {
           "Earn {C:money}$#1#{} when hand is played,",
           "{C:red}self-destructs{} at end of round"
         }
       },
-      spiderfly_tboj_locust_of_death = {
-        name = "Locust of Death",
+      spiderfly_tboj_black_locust = {
+        name = "Black Locust",
         text = {
           "Create a {C:purple}Tarot{} card when",
           "{C:attention}discarding{} then {C:red}self-destructs{}"

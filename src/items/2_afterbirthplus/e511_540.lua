@@ -54,10 +54,10 @@ SMODS.Joker {
 -- Leprosy
 -- 7 seals
 local seal_to_locust = {
-  Red = "war",
-  Gold = "famine",
-  Purple = "death",
-  Blue = "pestilence"
+  Red = "red",
+  Gold = "yellow",
+  Purple = "black",
+  Blue = "green"
 }
 SMODS.Joker {
   key = "7_seals",
@@ -83,7 +83,7 @@ SMODS.Joker {
           local _locust = seal_to_locust[_seal]
           local _key
           if _locust then
-            _key = "spiderfly_tboj_locust_of_".._locust
+            _key = "spiderfly_tboj_".._locust.."_locust"
           else
             _key = SMODS.poll_object {
               type = "tboj_spiderfly",
