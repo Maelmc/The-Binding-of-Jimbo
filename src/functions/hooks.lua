@@ -80,6 +80,7 @@ function get_blind_amount(ante)
 end]]
 
 -- Setting Bloat as the boss during Aprils Fool challenge
+-- No longer useful since weights are enabled but kept just in case
 local gnb = get_new_boss
 function get_new_boss()
   if G.GAME.modifiers.tboj_aprils_fool then
@@ -377,8 +378,13 @@ end
 
 -- Force sin odds at 25%
 -- Also force final bosses on ante 9 home stake
+-- Also Bloat in April's Fool
 local scbp = SMODS.create_blind_pool
 function SMODS.create_blind_pool(blind_type, skip_cull)
+  if blind_type == "boss" and G.GAME.modifiers.tboj_aprils_fool then
+    return {"bl_tboj_bloat"}
+  end
+
   local eligible = {}
   local count = 0
   -- Home Stake ante 9 boss
