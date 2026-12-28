@@ -121,7 +121,7 @@ SMODS.Joker {
 
     if context.joker_main then
       return {
-        xmult = card.ability.extra.mult
+        xmult = card.ability.extra.Xmult
       }
     end
   end,
