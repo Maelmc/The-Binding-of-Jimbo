@@ -1393,8 +1393,8 @@ return {
         name = "Steven",
         text = {
           "{X:mult,C:white}X#1#{} Mult if played",
-          "hand contains at least",
-          "1 {C:attention}unscoring{} card"
+          "hand contains an",
+          "{C:attention}unscoring{} card"
         }
       },
       j_tboj_pentagram = {
@@ -1557,8 +1557,8 @@ return {
         name = "Little Steven",
         text = {
           "{C:mult}+#1#{} Mult if played",
-          "hand contains at least",
-          "1 {C:attention}unscoring{} card"
+          "hand contains an",
+          "{C:attention}unscoring{} card"
         }
       },
       j_tboj_the_halo = {
@@ -2771,6 +2771,14 @@ return {
       },
     },
     Spectral = {
+      c_tboj_white_pony = {
+        name = "White Pony",
+        text = {
+          "Add a {C:tboj_loot}White Seal",
+          "to {C:attention}#1#{} selected",
+          "card in your hand"
+        }
+      },
       c_tboj_smelter = {
         name = "Smelter",
         text = {
@@ -3115,7 +3123,18 @@ return {
         name = "Black Locust",
         text = {
           "Create a {C:purple}Tarot{} card when",
-          "{C:attention}discarding{} then {C:red}self-destructs{}"
+          "{C:attention}discarding{} then {C:red}self-destructs{}",
+          "{C:inactive}(Must have room)"
+        }
+      },
+      spiderfly_tboj_white_locust = {
+        name = "White Locust",
+        text = {
+          "Create a {C:tboj_loot}Loot{} card if",
+          "played hand contains",
+          "an {C:attention}unscoring{} card",
+          "then {C:red}self-destructs{}",
+          "{C:inactive}(Must have room)"
         }
       },
     },
@@ -3259,6 +3278,13 @@ return {
           "{C:dark_edition}+#1#{} Trinket slot",
         },
       },
+      tboj_white_seal = {
+        name = "White Seal",
+        text = {
+          "Creates a {C:tboj_loot}Loot{} card when",
+          "played and {C:attention}unscored",
+        },
+      },
     }
   },
   misc = {
@@ -3366,6 +3392,7 @@ return {
       k_tboj_transformation = "Transformation",
       tboj_cursed = "Cursed",
       k_tboj_the_beast = "The Beast",
+      tboj_white_seal = "White Seal",
     },
     poker_hands = {
 

@@ -7,7 +7,6 @@ SMODS.Sticker {
     perish_start = 5,
     perish_tally = 5
   },
-  needs_enable_flag = true,
   loc_vars = function(self, info_queue, card)
     return { vars = { card.ability.tboj_cursed.perish_start, card.ability.tboj_cursed.perish_start ~= 1 and "s" or "", card.ability.tboj_cursed.perish_tally } }
   end,

@@ -48,7 +48,7 @@ TBOJ.Spiderfly {
   remove_from_deck = function(self, card, from_debuff)
     G.tboj_flies:change_size(-1)
   end,
-  attributes = {"tboj_fly"},
+  attributes = {"tboj_fly", "chips"},
   tboj_designer = "Thor's Girdle"
 }
 
@@ -80,10 +80,10 @@ TBOJ.Spiderfly {
   remove_from_deck = function(self, card, from_debuff)
     G.tboj_spiders:change_size(-1)
   end,
-  attributes = {"tboj_spider"}
+  attributes = {"tboj_spider", "xmult"}
 }
 
--- Locust of War
+-- Red Locust
 TBOJ.Spiderfly {
   key = "red_locust",
   pos = { x = 1, y = 0 },
@@ -114,10 +114,10 @@ TBOJ.Spiderfly {
   remove_from_deck = function(self, card, from_debuff)
     G.tboj_flies:change_size(-1)
   end,
-  attributes = {"tboj_fly", "tboj_locust"},
+  attributes = {"tboj_fly", "tboj_locust", "xmult"},
 }
 
--- Locust of Pestilence
+-- Green Locust
 TBOJ.Spiderfly {
   key = "green_locust",
   pos = { x = 1, y = 1 },
@@ -146,10 +146,10 @@ TBOJ.Spiderfly {
   remove_from_deck = function(self, card, from_debuff)
     G.tboj_flies:change_size(-1)
   end,
-  attributes = {"tboj_fly", "tboj_locust"},
+  attributes = {"tboj_fly", "tboj_locust", "hand_type", "hand_level"},
 }
 
--- Locust of Famine
+-- Yellow Locust
 TBOJ.Spiderfly {
   key = "yellow_locust",
   pos = { x = 2, y = 0 },
@@ -180,10 +180,10 @@ TBOJ.Spiderfly {
   remove_from_deck = function(self, card, from_debuff)
     G.tboj_flies:change_size(-1)
   end,
-  attributes = {"tboj_fly", "tboj_locust"},
+  attributes = {"tboj_fly", "tboj_locust", "economy"},
 }
 
--- Locust of Death
+-- Black Locust
 TBOJ.Spiderfly {
   key = "black_locust",
   pos = { x = 2, y = 1 },
@@ -218,7 +218,50 @@ TBOJ.Spiderfly {
   remove_from_deck = function(self, card, from_debuff)
     G.tboj_flies:change_size(-1)
   end,
-  attributes = {"tboj_fly", "tboj_locust"},
+  attributes = {"tboj_fly", "tboj_locust", "generation", "tarot", "discard"},
+}
+
+-- White Locust
+TBOJ.Spiderfly {
+  key = "white_locust",
+  pos = { x = 3, y = 0 },
+  cost = 2,
+  config = {extra = {}},
+  loc_vars = function(self, info_queue, card)
+    return {vars = {}}
+  end,
+  calculate = function(self, card, context)
+    if context.joker_main and #context.full_hand > #context.scoring_hand and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
+
+      G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
+
+      return {
+        message = localize('tboj_plus_loot'),
+        colour = G.C.TBOJ.LOOT,
+        func = function()
+          G.E_MANAGER:add_event(Event({
+            trigger = 'after',
+            func = function()
+              SMODS.add_card {
+                set = 'tboj_Loot',
+                key_append = "tboj_white_seal" -- same pool as white seal
+              }
+              G.GAME.consumeable_buffer = 0
+              SMODS.destroy_cards(card, {bypass_eternal = true})
+              return true
+            end
+          }))
+        end
+      }
+    end
+  end,
+  add_to_deck = function(self, card, from_debuff)
+    G.tboj_flies:change_size(1)
+  end,
+  remove_from_deck = function(self, card, from_debuff)
+    G.tboj_flies:change_size(-1)
+  end,
+  attributes = {"tboj_fly", "tboj_locust", "generation"},
 }
 
 G.C.SECONDARY_SET.tboj_spiderfly = HEX("1B13A0")

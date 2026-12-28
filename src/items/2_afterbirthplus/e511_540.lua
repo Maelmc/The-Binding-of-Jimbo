@@ -57,8 +57,10 @@ local seal_to_locust = {
   Red = "red",
   Gold = "yellow",
   Purple = "black",
-  Blue = "green"
+  Blue = "green",
+  tboj_white = "white",
 }
+
 SMODS.Joker {
   key = "7_seals",
   pos = {x = 0, y = 35 },
@@ -195,7 +197,7 @@ SMODS.Joker {
   in_pool = function (self, args)
     return TBOJ.in_pool(self, args)
   end,
-  attributes = {"tboj_devil", "scaling", "chips", "rank"}
+  attributes = {"tboj_devil", "scaling", "chips", "rank", "generation"}
 }
 
 -- Haemolacria

@@ -1,3 +1,52 @@
+-- White Pony
+SMODS.Consumable {
+  key = "white_pony",
+  set = "Spectral",
+  pos = { x = 3, y = 2 },
+  atlas = "consumables",
+  cost = 4,
+  unlocked = true,
+  config = {extra = {select = 1}},
+  loc_vars = function(self, info_queue, card)
+    info_queue[#info_queue+1] = G.P_SEALS.tboj_white
+    return {vars = {card.ability.extra.select}}
+  end,
+  can_use = function(self, card)
+    return G.hand and #G.hand.highlighted == card.ability.extra.select
+  end,
+  use = function(self, card, area, copier)
+    for _, v in ipairs(G.hand.highlighted) do
+      G.E_MANAGER:add_event(Event({
+          func = function()
+              play_sound('tarot1')
+              card:juice_up(0.3, 0.5)
+              return true
+          end
+      }))
+
+      G.E_MANAGER:add_event(Event({
+          trigger = 'after',
+          delay = 0.1,
+          func = function()
+              v:set_seal("tboj_white", nil, true)
+              return true
+          end
+      }))
+    end
+
+    delay(0.5)
+    G.E_MANAGER:add_event(Event({
+        trigger = 'after',
+        delay = 0.2,
+        func = function()
+            G.hand:unhighlight_all()
+            return true
+        end
+    }))
+  end,
+  attributes = {"modify_card", "seals"},
+}
+
 -- Smelter
 SMODS.Consumable {
   key = "smelter",
