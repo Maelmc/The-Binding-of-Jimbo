@@ -1224,8 +1224,8 @@ return {
       bl_tboj_rag_man = {
         name = "Rag Man",
         text = {
-          "Unscored cards",
-          "create a Ragling"
+          "Creates a Ragling for",
+          "each unscored card"
         },
       },
     },
