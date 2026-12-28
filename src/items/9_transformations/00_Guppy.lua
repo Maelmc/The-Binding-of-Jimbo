@@ -30,7 +30,7 @@ SMODS.Joker {
     end
 
     if context.other_drawn and not context.blueprint then
-      for _ = 1, #context.hand_drawn do
+      for _ = 1, #context.other_drawn do
         local _card = SMODS.create_card {
           set = "tboj_spiderfly",
           key = "spiderfly_tboj_pretty_fly",
