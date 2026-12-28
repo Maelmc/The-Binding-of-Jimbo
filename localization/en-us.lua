@@ -1394,7 +1394,7 @@ return {
         text = {
           "{X:mult,C:white}X#1#{} Mult if played",
           "hand contains an",
-          "{C:attention}unscoring{} card"
+          "{C:attention}unscored{} card"
         }
       },
       j_tboj_pentagram = {
@@ -1558,7 +1558,7 @@ return {
         text = {
           "{C:mult}+#1#{} Mult if played",
           "hand contains an",
-          "{C:attention}unscoring{} card"
+          "{C:attention}unscored{} card"
         }
       },
       j_tboj_the_halo = {
