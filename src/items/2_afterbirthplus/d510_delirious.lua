@@ -1,4 +1,4 @@
-local tboj_delirious_bosses = {"ox", "house", "club", "fish", "window", "hook", "manacle", "wall", "wheel", "arm", "psychic", "goad", "water", "serpent", "pillar", "eye", "mouth", "plant", "needle", "head", "tooth", "mark", "flint", "heart", "bell", "acorn", "leaf", "vessel", "monstro", "siren", "bloat", "clog", "mom", "ultra_greed", }
+local tboj_delirious_bosses = {"rag_man"} --{"ox", "house", "club", "fish", "window", "hook", "manacle", "wall", "wheel", "arm", "psychic", "goad", "water", "serpent", "pillar", "eye", "mouth", "plant", "needle", "head", "tooth", "mark", "flint", "heart", "bell", "acorn", "leaf", "vessel", "monstro", "siren", "bloat", "clog", "mom", "ultra_greed", "rag_man"}
 
 -- doesnt work if it's not global fsr
 tboj_delirious_effects = {
@@ -883,6 +883,51 @@ tboj_delirious_effects = {
         }
       end
     end
+  },
+  rag_man = {
+    soul_pos = {x = 6, y = 2},
+    extra = {},
+    loc_vars = function(self, info_queue, card, form)
+      local extra = tboj_delirious_effects[form].extra
+      info_queue[#info_queue + 1] = G.P_CENTERS.spiderfly_tboj_blue_spider
+      return {}
+    end,
+    calculate = function(self, card, context, form)
+      if context.individual and context.cardarea == "unscored" then
+        if card.ability.prepped then
+          card.ability.prepped = nil
+          local spider = SMODS.create_card {
+            set = "tboj_spiderfly",
+            key = "spiderfly_tboj_blue_spider",
+            area = G.tboj_spiders
+          }
+
+          spider.states.visible = nil
+          spider:add_to_deck()
+          G.tboj_spiders:emplace(spider)
+
+          return {
+            func = function()
+              SMODS.calculate_effect({message = localize('tboj_spiders_ex')}, context.other_card)
+              G.E_MANAGER:add_event(Event({
+                func = function()
+                  spider:start_materialize()
+                  return true
+                end
+              }))
+            end
+          }
+        else
+          card.ability.prepped = true
+          return nil, true
+        end
+      end
+    end,
+    remove_from_deck = function(self, card, from_debuff, form)
+      if not from_debuff then
+        card.ability.prepped = nil
+      end
+    end,
   }
 }
 

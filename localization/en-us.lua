@@ -865,6 +865,21 @@ return {
           }
         }
       },
+      active_tboj_delirious_rag_man = {
+        name = "Rag Man",
+        text = {
+          {
+            "#1#/#2# {C:attention}charges",
+            "Must be fully charged to use",
+            "Fully recharges when",
+            "{C:attention}Boss Blind{} is defeated",
+          },
+          {
+            "Every other {C:attention}unscored{} card",
+            "creates a {C:attention}Blue Spider"
+          }
+        }
+      },
       -- end of the Delirious segment
       active_tboj_mom_bracelet = {
         name = "Mom's Bracelet",
@@ -1204,6 +1219,13 @@ return {
           "-$#1# per play or discard,",
           "then destroy a random",
           "Joker when in debt",
+        },
+      },
+      bl_tboj_rag_man = {
+        name = "Rag Man",
+        text = {
+          "Unscored cards",
+          "create a Ragling"
         },
       },
     },
@@ -3135,6 +3157,13 @@ return {
           "an {C:attention}unscoring{} card",
           "then {C:red}self-destructs{}",
           "{C:inactive}(Must have room)"
+        }
+      },
+      spiderfly_tboj_ragling = {
+        name = "Ragling",
+        text = {
+          "{C:white,X:red}X#1#{} Mult then",
+          "{C:red}self-destructs",
         }
       },
     },

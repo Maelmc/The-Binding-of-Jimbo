@@ -264,6 +264,37 @@ TBOJ.Spiderfly {
   attributes = {"tboj_fly", "tboj_locust", "generation"},
 }
 
+-- Ragling
+TBOJ.Spiderfly {
+  key = "ragling",
+  pos = { x = 3, y = 1 },
+  cost = 2,
+  config = {extra = {Xmult = 0.85}},
+  loc_vars = function(self, info_queue, card)
+    return {vars = {card.ability.extra.Xmult}}
+  end,
+  calculate = function(self, card, context)
+    if context.joker_main then
+      G.E_MANAGER:add_event(Event({
+        func = function()
+          SMODS.destroy_cards(card, {bypass_eternal = true})
+          return true
+        end
+      }))
+      return {
+        Xmult = card.ability.extra.Xmult
+      }
+    end
+  end,
+  add_to_deck = function(self, card, from_debuff)
+    G.tboj_spiders:change_size(1)
+  end,
+  remove_from_deck = function(self, card, from_debuff)
+    G.tboj_spiders:change_size(-1)
+  end,
+  attributes = {"tboj_spider", "xmult"}
+}
+
 G.C.SECONDARY_SET.tboj_spiderfly = HEX("1B13A0")
 
 local gigo = Game.init_game_object
