@@ -1,4 +1,4 @@
-local tboj_delirious_bosses = {"rag_man"} --{"ox", "house", "club", "fish", "window", "hook", "manacle", "wall", "wheel", "arm", "psychic", "goad", "water", "serpent", "pillar", "eye", "mouth", "plant", "needle", "head", "tooth", "mark", "flint", "heart", "bell", "acorn", "leaf", "vessel", "monstro", "siren", "bloat", "clog", "mom", "ultra_greed", "rag_man"}
+local tboj_delirious_bosses = {"ox", "house", "club", "fish", "window", "hook", "manacle", "wall", "wheel", "arm", "psychic", "goad", "water", "serpent", "pillar", "eye", "mouth", "plant", "needle", "head", "tooth", "mark", "flint", "heart", "bell", "acorn", "leaf", "vessel", "monstro", "siren", "bloat", "clog", "mom", "ultra_greed", "rag_man"}
 
 -- doesnt work if it's not global fsr
 tboj_delirious_effects = {
