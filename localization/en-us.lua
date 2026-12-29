@@ -723,8 +723,10 @@ return {
             "{C:attention}Boss Blind{} is defeated",
           },
           {
-            "Forces a card to always be selected,",
-            "it gives {C:white,X:mult}X#3#{} Mult when scored"
+            "Forces a card to",
+            "always be selected,",
+            "it {C:attention}always scores{} and",
+            "gives {C:white,X:mult}X#3#{} Mult when scored"
           }
         }
       },

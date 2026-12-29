@@ -581,7 +581,13 @@ tboj_delirious_effects = {
         end
       end
 
-      if context.modify_scoring_hand and context.other_card.ability.forced_selection then
+      if context.press_play then
+        for _, v in pairs(G.hand.cards) do
+          if v.ability.forced_selection then v.ability.tboj_delirious_bell = true end
+        end
+      end
+
+      if context.modify_scoring_hand and context.other_card.ability.tboj_delirious_bell then
         return {add_to_hand = true}
       end
 
