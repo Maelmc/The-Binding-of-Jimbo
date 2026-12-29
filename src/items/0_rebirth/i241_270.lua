@@ -167,17 +167,41 @@ SMODS.Joker {
   perishable_compat = true,
   eternal_compat = true,
   blueprint_compat = false,
-  calculate = function(self, card, context)
-    if context.modify_shop_card and context.card.ability then
-      context.card.ability.perishable = false
-      context.card.ability.perishable = nil
-      context.card.ability.eternal = false
-      context.card.ability.rental = false
-      context.card:set_cost()
-    end
-  end,
   in_pool = function (self, args)
-    return (G.GAME.modifiers.enable_eternals_in_shop or G.GAME.modifiers.enable_perishables_in_shop or G.GAME.modifiers.enable_rentals_in_shop) and TBOJ.in_pool(self, args)
+    return
+    (
+      (next(SMODS.find_card("j_tboj_black_candle", true))) -- so that it can still appear with showman
+      or (G.GAME.modifiers.enable_eternals_in_shop or G.GAME.modifiers.enable_perishables_in_shop or G.GAME.modifiers.enable_rentals_in_shop)
+    )
+    and TBOJ.in_pool(self, args)
+  end,
+  add_to_deck = function (self, card, from_debuff)
+    if not from_debuff then
+      local bc = SMODS.find_card("j_tboj_black_candle", true)
+      if not bc[1] then -- if it's the first black candle, save the current state
+        card.ability.extra.original_eternal = G.GAME.modifiers.enable_eternals_in_shop
+        card.ability.extra.original_perishable = G.GAME.modifiers.enable_perishables_in_shop
+        card.ability.extra.original_rental = G.GAME.modifiers.enable_rentals_in_shop
+
+      else -- otherwise, copy from other black candles
+        card.ability.extra.original_eternal = bc[1].ability.extra.original_eternal
+        card.ability.extra.original_perishable = bc[1].ability.extra.original_perishable
+        card.ability.extra.original_rental = bc[1].ability.extra.original_rental
+      end
+    end
+
+    -- in either case, disable
+    G.GAME.modifiers.enable_eternals_in_shop = nil
+    G.GAME.modifiers.enable_perishables_in_shop = nil
+    G.GAME.modifiers.enable_rentals_in_shop = nil
+  end,
+  remove_from_deck = function (self, card, from_debuff)
+    local bc = SMODS.find_card("j_tboj_black_candle")
+    if (from_debuff and #bc == 1) or ((not from_debuff) and #bc == 0) then -- only do so if you don't have another active black candle
+      if card.ability.extra.original_eternal then G.GAME.modifiers.enable_eternals_in_shop = card.ability.extra.original_eternal end
+      if card.ability.extra.original_perishable then G.GAME.modifiers.enable_perishables_in_shop = card.ability.extra.original_perishable end
+      if card.ability.extra.original_rental then G.GAME.modifiers.enable_rentals_in_shop = card.ability.extra.original_rental end
+    end
   end,
   attributes = {"joker", "passive"}
 }

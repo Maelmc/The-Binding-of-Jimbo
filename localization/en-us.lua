@@ -1854,8 +1854,7 @@ return {
       j_tboj_black_candle = {
         name = "Black Candle",
         text = {
-          "Jokers in the shop",
-          "cannot be {C:attention}Eternal{},",
+          "Jokers cannot be {C:attention}Eternal{},",
           "{C:attention}Perishable{} or {C:attention}Rental"
         }
       },
