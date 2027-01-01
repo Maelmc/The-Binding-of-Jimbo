@@ -3,6 +3,7 @@
 -- The Gamekid
 -- Sack of Pennies
 -- Robo-Baby
+--[[
 SMODS.Joker {
   key = "robo_baby",
   loc_vars = function(self, info_queue, card)
@@ -38,7 +39,7 @@ SMODS.Joker {
       end
   end,
   attributes = {"tboj_familiar", "enhancements", "generation"}
-}
+}]]
 
 -- Little C.H.A.D.
 SMODS.Joker {

@@ -1,3 +1,4 @@
+--[[
 SMODS.Enhancement {
   key = "laser",
   atlas = "enhancements",
@@ -14,4 +15,4 @@ SMODS.Enhancement {
     end
   end,
   in_pool = function(self, args) return true end,
-}
+}]]
