@@ -1,3 +1,55 @@
+-- Compound Fracture
+-- Polydactyly
+-- Dad's Lost Coin
+SMODS.Joker {
+  key = "dad_lost_coin",
+  pos = { x = 4, y = 30 },
+  config = {extra = {money = 4}},
+  loc_vars = function(self, info_queue, card)
+    return {vars = {card.ability.extra.money}}
+  end,
+  rarity = 1,
+  cost = 4,
+  atlas = "jokers",
+  perishable_compat = false,
+  eternal_compat = true,
+  blueprint_compat = true,
+  calculate = function(self, card, context)
+    if context.discard then
+      if SMODS.has_no_rank(context.other_card) then return end
+      local id = context.other_card:get_id()
+
+      local after = false
+      for _, v in ipairs(context.full_hand) do
+        if after then -- only the last card of the rank should give the money, so we check if there are more cards of the rank that are being discarded
+          if v:get_id() == id then return end
+        else
+          if v == context.other_card then after = true end
+        end
+      end
+
+      for _, v in pairs(G.hand.cards) do
+        if (not TBOJ.table_contains(context.full_hand, v)) and v:get_id() == id then return end
+      end
+
+      for _, v in pairs(G.deck.cards) do
+        if v:get_id() == id then return end
+      end
+
+      return {
+        dollars = card.ability.extra.money
+      }
+    end
+  end,
+  in_pool = function (self, args)
+    return TBOJ.in_pool(self, args)
+  end,
+  attributes = {"economy", "rank", "discards"}
+}
+
+-- Midnight Snack
+-- Cone Head
+-- Belly Button
 -- Sinus Infection
 -- Glaucoma
 -- Parasitoid

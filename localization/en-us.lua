@@ -2097,6 +2097,13 @@ return {
           "the next scoring card"
         }
       },
+      j_tboj_dad_lost_coin = {
+        name = "Dad's Lost Coin",
+        text = {
+          "Earn {C:money}$#1#{} when discarding",
+          "the {C:attention}last{} card of each rank"
+        }
+      },
       j_tboj_parasitoid = {
         name = "Parasitoid",
         text = {
